@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liver Disease Prediction Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='result.css') }}">
+</head>
+
+<body>
+
+<div class="results-container">
+
+<h2>Prediction Results</h2>
+
+<p>
+<strong>Liver Health Status:</strong>
+
+<span class="{{ 'high-risk' if prediction == 'Liver Disease Detected' else 'low-risk' }}">
+{{ prediction }}
+</span>
+
+</p>
+
+
+<div class="suggestions">
+
+<h3>Recommendations:</h3>
+
+<ul>
+
+{% if prediction == "Liver Disease Detected" %}
+
+<li>Consult a healthcare professional for medical evaluation.</li>
+<li>Avoid alcohol and smoking to protect liver health.</li>
+<li>Follow a balanced diet rich in fruits and vegetables.</li>
+<li>Maintain a healthy body weight.</li>
+<li>Exercise regularly to improve metabolism.</li>
+<li>Monitor liver enzyme levels through periodic checkups.</li>
+
+{% else %}
+
+<li>Your liver health appears normal.</li>
+<li>Maintain a healthy diet and lifestyle.</li>
+<li>Exercise regularly to keep your liver healthy.</li>
+<li>Avoid excessive alcohol consumption.</li>
+<li>Drink enough water and stay hydrated.</li>
+<li>Continue routine medical checkups.</li>
+
+{% endif %}
+
+</ul>
+
+</div>
+
+
+<div class="button-group">
+
+<a href="/login">Logout</a>
+
+<a href="/form">Predict Again</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
